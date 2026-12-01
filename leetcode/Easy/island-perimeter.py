@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/island-perimeter/
-// Solved on: 2026-11-30T21:12:19.964Z
+// Solved on: 2026-12-01T07:34:51.113Z
 
 class Solution:
     def islandPerimeter(self, grid: list[list[int]]) -> int:
