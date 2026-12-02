@@ -4,57 +4,57 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/pacific-atlantic-water-flow/
-// Solved on: 2026-11-11T17:04:43.989Z
+// Solved on: 2026-12-02T19:06:50.035Z
 
+from collections import deque
 class Solution:
     def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
         row = len(heights)
         col = len(heights[0])
 
-        pacific_queue = collections.deque()
-        atlantic_queue = collections.deque()
+        pacific_set = set()
+        atlantic_set = set()
 
-        pacific = set()
-        atlantic = set()
+        pacific_queue = deque()
+        atlantic_queue = deque()
 
+        for r in range(row):
+            for c in range(col):
+                if r == 0 or c == 0:
+                    pacific_queue.append((r, c))
+                    pacific_set.add((r, c))
 
-        for i in range(row):
-            for j in range(col):
-                # build pacific
-                if i == 0 or j == 0:
-                    pacific_queue.append((i, j))
-                    pacific.add((i, j))
-                    
-                #build atlantic
-                if (i == row - 1) or (j == col - 1):
-                    atlantic_queue.append((i, j))
-                    atlantic.add((i, j))
+                
+                if r == row - 1 or c == col - 1:
+                    atlantic_queue.append((r, c))
+                    atlantic_set.add((r, c))
         
         directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-
-        def bfs(queue, seen):
-            while queue:
-                r, c = queue.popleft()
-
-                for dr, dc in directions:
-                    nr = r + dr
-                    nc = c + dc
-
-                    if 0 <= nr < row and 0 <= nc < col and (nr, nc) not in seen and heights[r][c] <= heights[nr][nc]:
-                        queue.append((nr, nc))
-                        seen.add((nr, nc))
-            
-            return seen
         
-        bfs(atlantic_queue, atlantic)
-        bfs(pacific_queue, pacific )
+        def bfs(queue: deque, seen: set):
 
-        return list(atlantic & pacific)
+            while queue: 
+                x, y = queue.popleft()
+
+                for dx, dy in directions:
+                    nx = dx + x
+                    ny = dy + y
+
+                    if 0 <= nx < row and 0 <= ny < col and (nx, ny) not in seen and heights[nx][ny] >= heights[x][y]:
+                        seen.add((nx, ny))
+                        queue.append((nx, ny))
+        
+        bfs(pacific_queue, pacific_set)
+        bfs(atlantic_queue, atlantic_set)
+
+        return list(pacific_set & atlantic_set)
 
 
+            
 
 
                 
+
 
 
         
