@@ -4,24 +4,26 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/find-the-town-judge/
-// Solved on: 2026-11-12T17:39:04.889Z
+// Solved on: 2026-12-02T05:54:41.316Z
 
 class Solution:
     def findJudge(self, n: int, trust: list[list[int]]) -> int:
 
-        out_degree = [0] * n
-        in_degree = [0] * n
+        indegree = [0] * (n + 1)
+        outdegree = [0] * (n + 1)
 
         for u, v in trust:
-            out_degree[u - 1] += 1
-            in_degree[v - 1] += 1
+            indegree[v] += 1
+            outdegree[u] += 1
         
-        for i, (give_trust, get_trust) in enumerate(zip(out_degree, in_degree)):
-            if give_trust == 0 and get_trust == n - 1:
-                return i + 1
-      
-        
-        return -1
+        print(indegree)
+        print(outdegree)
 
-        
+        for i in range(1, n + 1):
+            if outdegree[i] == 0 and indegree[i] == n - 1:
+                return i
+
+        return - 1
+
+
         
