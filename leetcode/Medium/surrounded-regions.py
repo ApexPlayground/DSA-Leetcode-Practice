@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/surrounded-regions/
-// Solved on: 2026-12-02T21:03:49.556Z
+// Solved on: 2026-12-02T21:05:10.424Z
 
 class Solution:
     def solve(self, board: list[list[str]]) -> None:
@@ -15,7 +15,7 @@ class Solution:
         row = len(board)
         col = len(board[0])
         queue = collections.deque()
-        seen = set()
+       
 
         for i in range(row):
             for j in range(col):
@@ -23,7 +23,7 @@ class Solution:
                     if board[i][j] == "O":
                         board[i][j] = "z"
                         queue.append((i, j))
-                        seen.add((i, j))
+                       
 
         directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
@@ -34,10 +34,9 @@ class Solution:
                 nx = dx + x
                 ny = dy + y
 
-                if 0 <= nx < row and 0 <= ny < col and (nx, ny) not in seen and board[nx][ny] == "O":
+                if 0 <= nx < row and 0 <= ny < col and board[nx][ny] == "O":
                     board[nx][ny] = "z"
-                   
-                    seen.add((nx, ny))
+                
                     queue.append((nx, ny))
         
         for r in range(row):
