@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/course-schedule-ii/
-// Solved on: 2026-11-22T14:37:00.805Z
+// Solved on: 2026-12-03T07:35:47.815Z
 
 class Solution:
     def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
