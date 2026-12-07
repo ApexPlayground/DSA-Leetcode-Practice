@@ -4,15 +4,14 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/3sum/
-// Solved on: 2026-10-27T17:15:55.214Z
+// Solved on: 2026-12-07T08:20:18.910Z
 
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
+        res = []
         nums.sort()
 
-        arr = []
-
-        for i in range(len(nums)):
+        for i in range(len(nums) - 2):
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
             
@@ -20,29 +19,24 @@ class Solution:
             r = len(nums) - 1
 
             while l < r:
-                total = nums[i] + nums[l] + nums[r]
+                total =  nums[i] + nums[l] + nums[r]
 
-                if total < 0:
-                    l += 1
-                elif total > 0:
+                if total > 0:
                     r -= 1
+
+                elif total < 0:
+                    l += 1
+
                 else:
-                    arr.append([nums[i], nums[l], nums[r]])
-
-                    
+                    res.append([nums[i], nums[l], nums[r]])
                     l += 1
                     r -= 1
 
-                    # avoid duplicate
                     while l < r and nums[l] == nums[l - 1]:
                         l += 1
                     
                     while l < r and nums[r] == nums[r + 1]:
                         r -= 1
-        
-        return arr
+        return res
                     
-
-
-
         
