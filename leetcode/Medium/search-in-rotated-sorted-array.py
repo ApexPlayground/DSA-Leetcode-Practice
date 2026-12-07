@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/search-in-rotated-sorted-array/
-// Solved on: 2026-11-03T07:12:07.288Z
+// Solved on: 2026-12-07T09:52:15.482Z
 
 class Solution:
     def search(self, nums: list[int], target: int) -> int:
