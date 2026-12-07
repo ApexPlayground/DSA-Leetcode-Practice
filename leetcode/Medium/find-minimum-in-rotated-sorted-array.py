@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
-// Solved on: 2026-11-03T07:21:03.685Z
+// Solved on: 2026-12-07T10:50:01.511Z
 
 class Solution:
     def findMin(self, nums: list[int]) -> int:
@@ -18,8 +18,6 @@ class Solution:
             if nums[mid] > nums[r]:
                 l = mid + 1
             else:
-                r = mid
-        return nums[r]
+                r = mid 
 
-
-        
+        return nums[r]       
