@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/validate-binary-search-tree/
-// Solved on: 2026-11-26T11:57:45.313Z
+// Solved on: 2026-12-08T12:29:59.415Z
 
 # Definition for a binary tree node.
 # class TreeNode:
@@ -16,9 +16,10 @@ class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
 
         def dfs(node, min_val, max_val):
+
             if not node:
                 return True
-
+            
             if not (min_val < node.val < max_val):
                 return False
             
@@ -28,6 +29,4 @@ class Solution:
             return left and right
         
         return dfs(root, float('-inf'), float('inf'))
-
-
         
