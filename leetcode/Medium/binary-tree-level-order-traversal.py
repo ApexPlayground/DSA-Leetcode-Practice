@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/binary-tree-level-order-traversal/
-// Solved on: 2026-11-26T11:00:17.666Z
+// Solved on: 2026-12-08T09:47:00.822Z
 
 # Definition for a binary tree node.
 # class TreeNode:
@@ -15,27 +15,31 @@
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
 
+        res = []
+
         if not root:
-            return []
-        
+            return res
+            
         queue = collections.deque([root])
-        result = []
 
         while queue:
-            lvl = len(queue)
-            lvl_arr = []
+            lvl_size = len(queue)
+            lvl = []
 
-            for _ in range(lvl):
+
+            for _ in range(lvl_size):
                 node = queue.popleft()
-                lvl_arr.append(node.val)
+
+                lvl.append(node.val)
 
                 if node.left:
                     queue.append(node.left)
                 
                 if node.right:
                     queue.append(node.right)
-            
-            result.append(lvl_arr)
-        return result
+
+            res.append(lvl)
+        return res
+
 
         
