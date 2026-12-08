@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/diameter-of-binary-tree/
-// Solved on: 2026-11-25T17:20:25.928Z
+// Solved on: 2026-12-08T09:59:25.041Z
 
 # Definition for a binary tree node.
 # class TreeNode:
