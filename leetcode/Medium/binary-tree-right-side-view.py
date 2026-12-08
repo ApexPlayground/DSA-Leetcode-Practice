@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/binary-tree-right-side-view/
-// Solved on: 2026-11-26T11:07:45.574Z
+// Solved on: 2026-12-08T13:06:44.941Z
 
 # Definition for a binary tree node.
 # class TreeNode:
@@ -15,26 +15,26 @@
 class Solution:
     def rightSideView(self, root: TreeNode | None) -> list[int]:
 
-        if not root:
-            return []
-        
         res = []
+
+        if not root:
+            return res
         queue = collections.deque([root])
+        
 
         while queue:
 
-            lvl = len(queue)
+            size = len(queue)
             res.append(queue[-1].val)
 
-            for _ in range(lvl):
+            for _ in range(size):
+
                 node = queue.popleft()
-                
 
                 if node.left:
                     queue.append(node.left)
                 
                 if node.right:
                     queue.append(node.right)
-        
         return res
         
