@@ -4,15 +4,15 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/top-k-frequent-elements/
-// Solved on: 2026-12-08T05:58:12.093Z
+// Solved on: 2026-12-08T06:03:12.257Z
 
-import heapq
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
 
-        heap = []
+        freq = Counter(nums)
 
-        freq_arr = [(val, key) for key, val in Counter(nums).items()]
+        freq_arr = [(val, key) for key, val in freq.items()]
+        heap = []
 
         for item in freq_arr:
             heapq.heappush(heap, item)
@@ -20,9 +20,9 @@ class Solution:
             if len(heap) > k:
                 heapq.heappop(heap)
         
-        res = [num for _, num in heap]
+        res = [ans for _, ans  in heap]
 
         return res
 
 
-        
+       
