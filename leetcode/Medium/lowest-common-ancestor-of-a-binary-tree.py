@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
-// Solved on: 2026-12-08T09:36:35.186Z
+// Solved on: 2026-12-09T19:17:57.373Z
 
 # Definition for a binary tree node.
 # class TreeNode:
@@ -17,24 +17,19 @@ class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
 
         def dfs(node):
-
             if not node:
-                return None
+                return
             
             if node == p or node == q:
                 return node
             
             left = dfs(node.left)
-
             right = dfs(node.right)
 
             if left and right:
                 return node
-
-            return left or right
             
+            return left or right
         return dfs(root)
         
-
-            
         
