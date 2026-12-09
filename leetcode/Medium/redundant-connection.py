@@ -4,36 +4,51 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/redundant-connection/
-// Solved on: 2026-11-13T21:12:54.526Z
+// Solved on: 2026-12-09T08:44:51.812Z
+
+class DSU:
+    def __init__(self):
+        self.parent = {}
+        self.rank = {}
+    
+    def add(self, node):
+        if node not in self.parent:
+            self.parent[node] = node
+            self.rank[node] = 0
+    
+    def find(self, node):
+        self.add(node)
+
+        if self.parent[node] != node:
+            self.parent[node] = self.find(self.parent[node])
+        
+        return self.parent[node]
+    
+    def union(self, node1, node2):
+        root1 = self.find(node1)
+        root2 = self.find(node2)
+
+        if root1 == root2:
+            return False
+        
+        if self.rank[root2] > self.rank[root1]:
+            root1, root2 = root2, root1
+        
+        self.parent[root2] = root1
+
+        if self.rank[root2] == self.rank[root1]:
+            self.rank[root1] += 1
+        
+        return True
 
 class Solution:
-    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:
-        n = len(edges) + 1
+    def findRedundantConnection(self, edges: list[list[int]]) -> list[int]:
 
-        parent = list(range(n))
-        def find(x):
-            while parent[x] != x:
-                x = parent[x]
-            return x
-        
-        print(parent)
-        
-        ans = []
-        def union(x, y):
-            root_x = find(x)
-            root_y = find(y)
+        uf = DSU()
 
-          
-
-            if root_x == root_y:
-                ans.append([x, y])
-
-            parent[root_y] = root_x
-        
-        for u, v in edges:
-            union(u, v)
-
-        return ans[-1]
+        for start, end in edges:
+            if not uf.union(start, end):
+                return [start, end]
 
 
         
