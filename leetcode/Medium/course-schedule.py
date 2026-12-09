@@ -4,39 +4,42 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/course-schedule/
-// Solved on: 2026-11-22T13:24:26.696Z
+// Solved on: 2026-12-09T16:55:28.329Z
 
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        n = numCourses
 
-        adj = defaultdict(list)
+        n = numCourses
+        graph = defaultdict(list)
+
         indegree = [0] * n
 
         for u, v in prerequisites:
-            adj[v].append(u)
+            graph[v].append(u)
             indegree[u] += 1
         
         queue = collections.deque()
 
-        for course, req in enumerate(indegree):
-            if req == 0:
-                queue.append(course)
+        for i, val in enumerate(indegree):
+            if val == 0:
+                queue.append(i)
         
-        print(queue)
-        
-        order = 0
+        order = []
         while queue:
-            curr_course = queue.popleft()
-            order += 1
 
-            for neig in adj[curr_course]:
+            curr_course = queue.popleft()
+
+            order.append(curr_course)
+
+            for neig in graph[curr_course]:
                 indegree[neig] -= 1
 
                 if indegree[neig] == 0:
                     queue.append(neig)
         
-        return order == n
+        return len(order) == n
+
+
 
 
 
