@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/lru-cache/
-// Solved on: 2026-11-18T07:12:09.258Z
+// Solved on: 2026-12-09T06:27:34.817Z
 
 class ListNode:
     def __init__(self, key, val):
