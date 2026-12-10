@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/insert-into-a-binary-search-tree/
-// Solved on: 2026-11-25T23:03:11.853Z
+// Solved on: 2026-12-10T05:20:03.604Z
 
 # Definition for a binary tree node.
 # class TreeNode:
@@ -15,21 +15,17 @@
 class Solution:
     def insertIntoBST(self, root: TreeNode | None, val: int) -> TreeNode | None:
 
-
-
         def dfs(node):
+            # base case
             if not node:
                 return TreeNode(val)
 
-            
-            if node.val > val:
+            if val < node.val:
                 node.left = dfs(node.left)
             else:
                 node.right = dfs(node.right)
             
             return node
         
-       
-
-        return  dfs(root)
+        return dfs(root)
         
