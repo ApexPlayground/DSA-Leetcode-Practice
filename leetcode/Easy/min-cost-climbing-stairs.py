@@ -4,14 +4,14 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/min-cost-climbing-stairs/
-// Solved on: 2026-12-14T10:55:20.366Z
+// Solved on: 2026-12-14T10:58:08.401Z
 
 class Solution:
     def minCostClimbingStairs(self, cost: list[int]) -> int:
         n = len(cost)
         dp = [0] * (n + 1)
 
-        cost.append(0)
+        cost += [0]
 
         dp[0] = cost[0]
         dp[1] = cost[1]
