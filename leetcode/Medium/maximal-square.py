@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/maximal-square/
-// Solved on: 2026-12-20T09:49:19.931Z
+// Solved on: 2026-12-20T09:56:49.052Z
 
 class Solution:
     def maximalSquare(self, matrix: list[list[str]]) -> int:
@@ -18,13 +18,13 @@ class Solution:
 
         for i in range(row):
             for j in range(col):
-                if i == "0" or j == "0":
-                    dp[i][j] = matrix[i][j]
+                if i == 0 or j == 0:
+                    dp[i][j] = int(matrix[i][j])
                 
                 else:
                     if matrix[i][j] == "1":
                         dp[i][j] = 1 + min(dp[i - 1][j], dp[i - 1][j - 1], dp[i][j - 1])
-                        best = max(best, dp[i][j])
+                best = max(best, dp[i][j])
         
         return best ** 2
 
