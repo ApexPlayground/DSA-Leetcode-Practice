@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/coin-change/
-// Solved on: 2026-12-17T09:30:08.966Z
+// Solved on: 2026-12-21T11:17:54.673Z
 
 class Solution:
     def coinChange(self, coins: list[int], amount: int) -> int:
