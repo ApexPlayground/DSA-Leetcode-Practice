@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/longest-palindromic-substring/
-// Solved on: 2026-12-16T08:24:32.245Z
+// Solved on: 2026-12-21T11:54:50.138Z
 
 class Solution:
     def longestPalindrome(self, s: str) -> str:
