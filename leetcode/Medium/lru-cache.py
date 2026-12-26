@@ -4,71 +4,44 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/lru-cache/
-// Solved on: 2026-12-09T06:27:34.817Z
-
-class ListNode:
-    def __init__(self, key, val):
-        self.key = key
-        self.val = val
-        self.prev = None 
-        self.next = None  
-
+// Solved on: 2026-12-26T14:21:15.924Z
 
 class LRUCache:
+
     def __init__(self, capacity: int):
+        self.cap = capacity
         self.cache = {}
-        self.capacity = capacity
-
-        # head, tail
-        self.least_used = ListNode(0, 0)
-        self.most_used = ListNode(0, 0)
-
-        # link together 
-        self.least_used.next = self.most_used
-        self.most_used.prev = self.least_used
-         
-    def remove(self, node):
-        prev = node.prev
-        nxt = node.next
-        prev.next = nxt
-        nxt.prev = prev
-
-    def insert(self, node):
-        prev = self.most_used.prev
-        prev.next = node
-        node.prev = prev
-        node.next = self.most_used
-        self.most_used.prev = node
+        self.time = 0
 
     def get(self, key: int) -> int:
-        if key in self.cache:
-            node = self.cache[key]
-            self.remove(node)
-            self.insert(node)
-            return node.val
-        return - 1
+        if key not in self.cache:
+            return -1
+        
+        self.cache[key] = (self.cache[key][0], self.time)
+        self.time += 1
+        return self.cache[key][0]
 
         
+
     def put(self, key: int, value: int) -> None:
         if key in self.cache:
-            node = self.cache[key]
-            self.remove(node)
-            node.val = value
-            self.insert(node)
+            self.cache[key] = (value, self.time)
+            self.time += 1
         else:
-            if len(self.cache) >=  self.capacity:
-                lru = self.least_used.next
-                self.remove(lru)
-                del self.cache[lru.key]
-            new_node = ListNode(key, value)
-            self.cache[key] = new_node
-            self.insert(new_node)
-    
+            if self.cap > 0:
+                self.cache[key] = (value, self.time)
+                self.time += 1
+                self.cap -= 1
+            else:
+                least_used = min(self.cache, key=lambda x: self.cache[x][1])
+                del self.cache[least_used]
+                self.cache[key] = (value, self.time)
+                self.time += 1
 
 
+                
 
-           
-        
+
         
 
 
