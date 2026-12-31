@@ -4,7 +4,7 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/
-// Solved on: 2026-12-31T07:39:05.300Z
+// Solved on: 2026-12-31T07:45:13.591Z
 
 class Solution:
     def shipWithinDays(self, weights: list[int], days: int) -> int:
@@ -18,13 +18,12 @@ class Solution:
             current_load = 0
             days_needed = 0
 
-            for i, w in enumerate(weights):
+            for w in weights:
+                if (current_load + w) > mid:
+                    days_needed += 1
+                    current_load = 0
+                
                 current_load += w
-
-                if i < len(weights) - 1:
-                    if (current_load + weights[i + 1]) > mid:
-                        days_needed += 1
-                        current_load = 0
 
             # the last item
             days_needed += 1
