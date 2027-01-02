@@ -4,35 +4,37 @@
 // Language: python3
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/interval-list-intersections/
-// Solved on: 2026-11-09T19:53:09.367Z
+// Solved on: 2027-01-02T11:21:49.560Z
 
 class Solution:
     def intervalIntersection(self, firstList: list[list[int]], secondList: list[list[int]]) -> list[list[int]]:
 
-        if not firstList or not secondList:
-            return []
-        
         i = 0
         j = 0
 
+        fl = firstList
+        sl = secondList
+
         res = []
 
-        while i < len(firstList) and j < len(secondList):
-            start1, end1 = firstList[i]
-            start2, end2 = secondList[j]
+        while i < len(fl) and j < len(sl):
+            start1, end1 = fl[i]
+            start2, end2 = sl[j]
 
-            max_start = max(start1, start2)
-            min_end = min(end1, end2)
+            start = max(start1, start2)
+            end = min(end1, end2)
 
-            if max_start <= min_end:
-                res.append([max_start, min_end])
-
+            if start <= end:
+                res.append([start, end])
+            
             if end1 < end2:
-                i += 1
+                i += 1  
             else:
                 j += 1
         
         return res
-
-
         
+
+           
+
+            
